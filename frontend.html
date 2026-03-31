@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Table Generator - Complex Tables Supported</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #1c2333;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text2: #8b949e;
+            --blue: #58a6ff;
+            --green: #3fb950;
+            --purple: #d2a8ff;
+            --red: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #161b22 0%, #1c2333 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 32px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text2);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: rgba(63, 185, 80, 0.1);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title span {
+            font-size: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            padding: 10px 12px;
+            font-size: 13px;
+            font-family: inherit;
+            margin-bottom: 14px;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: 1fr 140px 1fr;
+            gap: 14px;
+        }
+
+        .checkbox-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .checkbox-inline input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .color-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .color-picker {
+            width: 56px;
+            height: 42px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            margin-bottom: 14px;
+        }
+
+        .color-summary {
+            display: none;
+            margin-bottom: 16px;
+        }
+
+        .color-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .color-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .color-chip-swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .checkbox-card input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .dropzone {
+            border: 3px dashed var(--border);
+            border-radius: 12px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            background: rgba(88, 166, 255, 0.02);
+        }
+
+        .dropzone:hover,
+        .dropzone.drag-over {
+            border-color: var(--blue);
+            background: rgba(88, 166, 255, 0.08);
+        }
+
+        .dropzone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .dropzone-content {
+            pointer-events: none;
+        }
+
+        .dropzone-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .dropzone p {
+            color: var(--text2);
+            font-size: 14px;
+        }
+
+        .dropzone strong {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        #preview-wrap {
+            display: none;
+            margin-top: 16px;
+            text-align: center;
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        #preview-img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .preview-info {
+            font-size: 12px;
+            color: var(--green);
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: rgba(88, 166, 255, 0.05);
+            border-left: 4px solid var(--blue);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: var(--blue);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--text2);
+            margin-top: 6px;
+        }
+
+        code {
+            background: var(--surface2);
+            color: #79c0ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--green), #16a34a);
+            color: #fff;
+            margin-top: 16px;
+            box-shadow: 0 4px 15px rgba(63, 185, 80, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(63, 185, 80, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .action-row .btn-primary {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .status-message {
+            display: none;
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 14px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-message.active {
+            display: flex;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--red);
+            color: var(--red);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 14px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        #output-section {
+            display: none;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .btn-copy {
+            padding: 8px 16px;
+            font-size: 12px;
+            background: var(--green);
+            color: #0d1117;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            opacity: 0.9;
+        }
+
+        #xml-output {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #79c0ff;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 600px;
+            overflow-y: auto;
+            line-height: 1.7;
+        }
+
+        .processing-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .step-indicator {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .step-indicator.active {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: var(--blue);
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .step-indicator.completed {
+            background: rgba(63, 185, 80, 0.1);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .step-indicator::before {
+            content: attr(data-step);
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 50%;
+            margin-right: 6px;
+            line-height: 24px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .step-indicator.active::before,
+        .step-indicator.completed::before {
+            background: currentColor;
+            color: var(--bg);
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 10px 16px;
+            background: none;
+            border: none;
+            color: var(--text2);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+
+        .tab:hover {
+            color: var(--text);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .grid3 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .processing-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎯 Advanced Table Generator</h1>
+    <p>Convert complex table images to JATS XML with automatic rowspan/colspan detection</p>
+    <div class="badge-group">
+        <div class="badge success">✓ Rowspan/Colspan Detection</div>
+        <div class="badge success">✓ Multi-Language OCR</div>
+        <div class="badge">AI-Powered (Groq)</div>
+        <div class="badge">Local Processing Available</div>
+    </div>
+</header>
+
+<main>
+    <!-- Processing Steps Indicator -->
+    <div class="processing-steps">
+        <div class="step-indicator active" data-step="1">Configure Settings</div>
+        <div class="step-indicator" data-step="2">Upload Image</div>
+        <div class="step-indicator" data-step="3">Process Table</div>
+        <div class="step-indicator" data-step="4">Get Output</div>
+    </div>
+
+    <!-- Step 1: Configuration -->
+    <div class="card">
+        <div class="card-title"><span>⚙️</span> Configuration</div>
+        
+        <div class="info-box">
+            <strong>💡 Tip:</strong> This tool now supports complex tables with merged cells, multi-language text, embedded images, optional background-color styling, custom cell borders, and article-based graphic filenames.
+        </div>
+
+        <div class="grid2">
+            <div>
+                <label>Processing Method</label>
+                <select id="method">
+                    <option value="groq">Groq Vision API (Recommended)</option>
+                    <option value="local">Local Advanced Processing</option>
+                </select>
+                <div class="hint">Groq: Fast, cloud-based. Local: Works offline, no API key needed.</div>
+            </div>
+            <div id="groq-key-field">
+                <label>Groq API Key</label>
+                <input type="text" id="groq-key" placeholder="Optional if already set in .env on the server" autocomplete="off">
+                <div class="hint">Free at <strong>console.groq.com/keys</strong>. Leave blank if `GROQ_API_KEY` is already set in `.env`.</div>
+            </div>
+        </div>
+
+        <div class="grid3">
+            <div>
+                <label>Article / Graphic ID Prefix</label>
+                <input type="text" id="prefix" value="RJCC-34-1-1" placeholder="RJCC-34-1-1">
+                <div class="hint">Used for image cells like <code>RJCC-34-1-1_T2-F1.tif</code>, <code>RJCC-34-1-1_T2-F2.tif</code>, etc.</div>
+            </div>
+            <div>
+                <label>Table Number</label>
+                <input type="number" id="table-num" value="1" min="1">
+            </div>
+            <div>
+                <label>Table Label</label>
+                <input type="text" id="table-label" placeholder="Table 1">
+            </div>
+        </div>
+
+        <div>
+            <label>Table Caption</label>
+            <textarea id="caption" placeholder="Enter the table caption/title (optional)"></textarea>
+        </div>
+
+        <div>
+            <label>Additional Instructions</label>
+            <textarea id="instructions" rows="2" placeholder="Any special processing instructions for the AI (optional)"></textarea>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="apply-bg-style" checked>
+                    Include detected background colors in the XML
+                </label>
+                <div class="hint">The app can auto-detect fills like <code>#dfeaf5</code> and add <code>style="background-color:#xxxxxx"</code> to the output.</div>
+            </div>
+            <div>
+                <label>Apply style on</label>
+                <select id="style-target">
+                    <option value="auto">Auto (best match)</option>
+                    <option value="tr">&lt;tr&gt; row style</option>
+                    <option value="td">&lt;td&gt; / &lt;th&gt; cell style</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <label>Override hex color (optional)</label>
+                <input type="text" id="bg-color" placeholder="Leave blank for auto-detect, e.g. #dfeaf5">
+                <div class="hint" id="detected-color-hint">Detected colors will appear here after processing.</div>
+            </div>
+            <div>
+                <label>Quick color picker</label>
+                <div class="color-control">
+                    <input type="color" id="bg-color-picker" class="color-picker" value="#dfeaf5">
+                    <div class="hint">Pick a color here if you want to override the auto-detected shade.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="apply-border-style">
+                    Add border styles to all <code>&lt;th&gt;/&lt;td&gt;</code> cells
+                </label>
+                <div class="hint">Select one or more sides such as right, top, left, or bottom.</div>
+            </div>
+            <div>
+                <label>Border CSS value</label>
+                <input type="text" id="border-style-value" value="solid windowtext 1.0pt" placeholder="solid windowtext 1.0pt">
+                <div class="hint">This value is reused for every selected side.</div>
+            </div>
+        </div>
+
+        <div>
+            <label>Border sides</label>
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><input type="checkbox" id="border-top"> Border top</label>
+                <label class="checkbox-card"><input type="checkbox" id="border-right"> Border right</label>
+                <label class="checkbox-card"><input type="checkbox" id="border-bottom"> Border bottom</label>
+                <label class="checkbox-card"><input type="checkbox" id="border-left"> Border left</label>
+            </div>
+            <div class="hint">Example output: <code>style="border-right:solid windowtext 1.0pt; border-top:solid windowtext 1.0pt; background-color:#d9d9d9;"</code></div>
+        </div>
+    </div>
+
+    <!-- Step 2: Upload -->
+    <div class="card">
+        <div class="card-title"><span>📷</span> Upload Table Image</div>
+        
+        <div class="info-box">
+            Supports <strong>JPG, PNG, WEBP, GIF</strong>. Clear, high-contrast table images work best. Minimum 100x100 pixels recommended.
+        </div>
+
+        <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="image/*">
+            <div class="dropzone-content">
+                <div class="dropzone-icon">📋</div>
+                <p><strong>Click to upload</strong> or drag & drop your table image</p>
+                <p style="font-size: 12px; margin-top: 8px; color: var(--text2);">JPG • PNG • WEBP • GIF</p>
+            </div>
+        </div>
+
+        <div id="preview-wrap">
+            <img id="preview-img" alt="Preview">
+            <div class="preview-info">✓ Image ready for processing</div>
+        </div>
+
+        <div class="error-message" id="error-upload"></div>
+    </div>
+
+    <!-- Step 3: Process -->
+    <div class="card">
+        <div class="card-title"><span>⚡</span> Process Table</div>
+        <div class="action-row">
+            <button class="btn btn-primary" id="process-btn" onclick="processTable()">
+                🚀 Process Table Image
+            </button>
+            <button class="btn btn-secondary" type="button" onclick="resetForNextTable()">
+                🔄 Reset for Next Table
+            </button>
+        </div>
+        <div class="status-message" id="status"></div>
+        <div class="error-message" id="error-process"></div>
+    </div>
+
+    <!-- Step 4: Output -->
+    <div class="card" id="output-section">
+        <div class="output-header">
+            <div class="card-title" style="margin: 0;">✅ Generated Output</div>
+            <button class="btn-copy" onclick="copyToClipboard(this)">📋 Copy</button>
+        </div>
+
+        <div class="info-box color-summary" id="color-summary"></div>
+
+        <div class="section-tabs">
+            <button class="tab active" onclick="switchTab(event, 'jats')">JATS XML</button>
+            <button class="tab" onclick="switchTab(event, 'html')">HTML Preview</button>
+            <button class="tab" onclick="switchTab(event, 'json')">Metadata JSON</button>
+        </div>
+
+        <div id="jats" class="tab-content active">
+            <div id="xml-output"></div>
+        </div>
+
+        <div id="html" class="tab-content">
+            <div style="overflow-x: auto;">
+                <div id="html-preview"></div>
+            </div>
+        </div>
+
+        <div id="json" class="tab-content">
+            <div id="json-output"></div>
+        </div>
+    </div>
+</main>
+
+<script>
+// ============================================================================
+// STATE MANAGEMENT
+// ============================================================================
+
+const DEFAULT_PREFIX = 'RJCC-34-1-1';
+const DEFAULT_BG_COLOR = '#dfeaf5';
+const DEFAULT_BORDER_STYLE = 'solid windowtext 1.0pt';
+
+let state = {
+    imageFile: null,
+    imageBase64: null,
+    imageMime: null,
+    processingResult: null,
+    detectedColors: []
+};
+
+// ============================================================================
+// FILE UPLOAD HANDLING
+// ============================================================================
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('file-input');
+
+['dragover', 'dragenter'].forEach(event => {
+    dropzone.addEventListener(event, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag-over');
+    });
+});
+
+['dragleave', 'drop'].forEach(event => {
+    dropzone.addEventListener(event, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+    });
+});
+
+dropzone.addEventListener('drop', (e) => {
+    if (e.dataTransfer.files[0]) {
+        handleFileSelect(e.dataTransfer.files[0]);
+    }
+});
+
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files[0]) {
+        handleFileSelect(e.target.files[0]);
+    }
+});
+
+function handleFileSelect(file) {
+    // Validate
+    if (!file.type.startsWith('image/')) {
+        showError('error-upload', 'Please upload a valid image file (JPG, PNG, WEBP, GIF)');
+        return;
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+        showError('error-upload', 'File size must be less than 50MB');
+        return;
+    }
+
+    state.imageFile = file;
+
+    // Read and preview
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        state.imageBase64 = e.target.result.split(',')[1];
+        state.imageMime = file.type;
+        
+        document.getElementById('preview-img').src = e.target.result;
+        document.getElementById('preview-wrap').style.display = 'block';
+        
+        updateStep(2);
+        hideError('error-upload');
+    };
+    reader.readAsDataURL(file);
+}
+
+// ============================================================================
+// PROCESSING
+// ============================================================================
+
+async function processTable() {
+    const method = document.getElementById('method').value;
+    const prefix = document.getElementById('prefix').value.trim() || 'ARTICLE';
+    const tableNum = parseInt(document.getElementById('table-num').value) || 1;
+    const caption = document.getElementById('caption').value.trim();
+    const label = document.getElementById('table-label').value.trim();
+    const instructions = document.getElementById('instructions').value.trim();
+    const applyBgStyle = document.getElementById('apply-bg-style').checked;
+    const styleTarget = document.getElementById('style-target').value;
+    const overrideBgColor = normalizeHexColor(document.getElementById('bg-color').value);
+    const applyBorderStyle = document.getElementById('apply-border-style').checked;
+    const borderStyleValue = (document.getElementById('border-style-value').value || '').trim() || 'solid windowtext 1.0pt';
+    const borderSides = applyBorderStyle
+        ? ['top', 'right', 'bottom', 'left'].filter(side => document.getElementById(`border-${side}`).checked)
+        : [];
+
+    if (!state.imageFile) {
+        showError('error-process', 'Please upload a table image first');
+        return;
+    }
+
+    const btn = document.getElementById('process-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Processing...';
+
+    showStatus('Processing your table image...');
+    updateStep(3);
+    hideError('error-process');
+
+    try {
+        const formData = new FormData();
+        formData.append('file', state.imageFile);
+        formData.append('prefix', prefix);
+        formData.append('table_num', String(tableNum));
+        formData.append('caption', caption);
+        formData.append('label', label);
+        formData.append('instructions', instructions);
+        formData.append('use_vision', method === 'groq' ? 'true' : 'false');
+        formData.append('apply_background_style', applyBgStyle ? 'true' : 'false');
+        formData.append('style_target', styleTarget);
+        formData.append('border_sides', borderSides.join(','));
+        formData.append('border_style_value', borderStyleValue);
+
+        if (overrideBgColor) {
+            formData.append('override_bg_color', overrideBgColor);
+        }
+
+        const groqKey = document.getElementById('groq-key').value.trim();
+        if (method === 'groq' && groqKey) {
+            formData.append('api_key', groqKey);
+        }
+
+        const response = await fetch('/api/analyze-table', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Processing failed');
+        }
+
+        const result = await response.json();
+        state.processingResult = result;
+
+        displayResults(result);
+        updateStep(4);
+        hideStatus();
+
+    } catch (error) {
+        showError('error-process', error.message || 'Processing failed');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Process Table Image';
+    }
+}
+
+function displayResults(result) {
+    document.getElementById('output-section').style.display = 'block';
+    document.getElementById('xml-output').textContent = result.jats_xml;
+    document.getElementById('html-preview').innerHTML = xmlToHtmlTable(result.jats_xml);
+    document.getElementById('json-output').textContent = JSON.stringify(result, null, 2);
+
+    const detectedColors = Array.isArray(result.detected_fill_colors) ? result.detected_fill_colors : [];
+    state.detectedColors = detectedColors;
+    updateDetectedColors(detectedColors);
+
+    const currentColor = normalizeHexColor(document.getElementById('bg-color').value);
+    if (!currentColor && detectedColors.length && detectedColors[0].color) {
+        document.getElementById('bg-color').value = detectedColors[0].color;
+        document.getElementById('bg-color-picker').value = detectedColors[0].color;
+    }
+
+    setTimeout(() => {
+        document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+}
+
+function normalizeHexColor(value) {
+    const raw = (value || '').trim();
+    if (!raw) return '';
+    const normalized = raw.startsWith('#') ? raw : `#${raw}`;
+    return /^#[0-9a-fA-F]{6}$/.test(normalized) ? normalized.toLowerCase() : '';
+}
+
+function updateDetectedColors(colors) {
+    const summary = document.getElementById('color-summary');
+    const hint = document.getElementById('detected-color-hint');
+
+    if (!colors.length) {
+        summary.style.display = 'none';
+        summary.innerHTML = '';
+        hint.textContent = 'No non-white background color was detected yet. You can still set a manual hex color.';
+        return;
+    }
+
+    hint.textContent = `Detected colors: ${colors.map(item => item.color).join(', ')}`;
+    summary.style.display = 'block';
+    summary.innerHTML = `
+        <strong>🎨 Auto-detected fill colors</strong>
+        <div class="color-chip-list">
+            ${colors.map(item => `
+                <span class="color-chip">
+                    <span class="color-chip-swatch" style="background:${item.color};"></span>
+                    <code>${item.color}</code>
+                    <span>× ${item.count}</span>
+                </span>
+            `).join('')}
+        </div>
+    `;
+}
+
+function getPreviewStyle(node, fallback = '') {
+    const style = (node?.getAttribute('style') || '').trim();
+    const props = [];
+    const supportedKeys = ['background-color', 'border-left', 'border-right', 'border-top', 'border-bottom'];
+
+    supportedKeys.forEach((key) => {
+        const match = style.match(new RegExp(`${key}\\s*:\\s*([^;]+)`, 'i'));
+        if (match) {
+            props.push(`${key}:${match[1].trim()};`);
+        }
+    });
+
+    if (!props.length && fallback) {
+        props.push(fallback);
+    }
+
+    return props.join(' ');
+}
+
+function getCellDisplayContent(node) {
+    const graphic = node?.querySelector('graphic');
+    if (graphic) {
+        const href = graphic.getAttribute('xlink:href') || graphic.getAttribute('href') || 'graphic-file';
+        return `<span style="display:inline-block; padding:2px 6px; border-radius:6px; background:#eef4ff; color:#0f3d78; font-size:12px;">🖼 ${href}</span>`;
+    }
+    return node?.textContent || '&nbsp;';
+}
+
+function xmlToHtmlTable(jatsXml) {
+    try {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(jatsXml, 'text/xml');
+        const table = xmlDoc.querySelector('table');
+
+        if (!table) return '<p>Could not parse table</p>';
+
+        let html = '<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc; background: #fff; color: #111;">';
+
+        const thead = table.querySelector('thead');
+        if (thead) {
+            html += '<thead>';
+            thead.querySelectorAll('tr').forEach(tr => {
+                const trStyle = getPreviewStyle(tr, 'background-color:#f0f0f0;');
+                html += `<tr style="${trStyle}">`;
+                tr.querySelectorAll('th').forEach(th => {
+                    const colspan = th.getAttribute('colspan') || '1';
+                    const rowspan = th.getAttribute('rowspan') || '1';
+                    const cellStyle = `${getPreviewStyle(th, 'border: 1px solid #ccc;')} padding: 8px;`;
+                    html += `<th colspan="${colspan}" rowspan="${rowspan}" style="${cellStyle}">${getCellDisplayContent(th)}</th>`;
+                });
+                html += '</tr>';
+            });
+            html += '</thead>';
+        }
+
+        const tbody = table.querySelector('tbody');
+        if (tbody) {
+            html += '<tbody>';
+            tbody.querySelectorAll('tr').forEach(tr => {
+                const trStyle = getPreviewStyle(tr);
+                html += `<tr style="${trStyle}">`;
+                tr.querySelectorAll('td').forEach(td => {
+                    const colspan = td.getAttribute('colspan') || '1';
+                    const rowspan = td.getAttribute('rowspan') || '1';
+                    const cellStyle = `${getPreviewStyle(td, 'border: 1px solid #ccc;')} padding: 8px;`;
+                    html += `<td colspan="${colspan}" rowspan="${rowspan}" style="${cellStyle}">${getCellDisplayContent(td)}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody>';
+        }
+
+        html += '</table>';
+        return html;
+    } catch (e) {
+        return '<p style="color: red;">Could not generate preview</p>';
+    }
+}
+
+// ============================================================================
+// UI UTILITIES
+// ============================================================================
+
+function updateStep(step) {
+    document.querySelectorAll('.step-indicator').forEach((el, i) => {
+        el.classList.remove('active', 'completed');
+        if (i + 1 < step) {
+            el.classList.add('completed');
+        } else if (i + 1 === step) {
+            el.classList.add('active');
+        }
+    });
+}
+
+function showStatus(message) {
+    const status = document.getElementById('status');
+    status.innerHTML = `<span class="spinner"></span> ${message}`;
+    status.classList.add('active');
+}
+
+function hideStatus() {
+    document.getElementById('status').classList.remove('active');
+}
+
+function showError(elementId, message) {
+    const el = document.getElementById(elementId);
+    el.textContent = '⚠ ' + message;
+    el.classList.add('active');
+}
+
+function hideError(elementId) {
+    document.getElementById(elementId).classList.remove('active');
+}
+
+function switchTab(event, tab) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+
+    document.getElementById(tab).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function resetForNextTable() {
+    state = {
+        imageFile: null,
+        imageBase64: null,
+        imageMime: null,
+        processingResult: null,
+        detectedColors: []
+    };
+
+    document.getElementById('file-input').value = '';
+    document.getElementById('preview-img').src = '';
+    document.getElementById('preview-wrap').style.display = 'none';
+    document.getElementById('output-section').style.display = 'none';
+    document.getElementById('xml-output').textContent = '';
+    document.getElementById('html-preview').innerHTML = '';
+    document.getElementById('json-output').textContent = '';
+    document.getElementById('color-summary').style.display = 'none';
+    document.getElementById('color-summary').innerHTML = '';
+    document.getElementById('detected-color-hint').textContent = 'Detected colors will appear here after processing.';
+
+    document.getElementById('caption').value = '';
+    document.getElementById('instructions').value = '';
+    document.getElementById('table-label').value = '';
+    document.getElementById('apply-bg-style').checked = true;
+    document.getElementById('style-target').value = 'auto';
+    document.getElementById('bg-color').value = '';
+    document.getElementById('bg-color-picker').value = DEFAULT_BG_COLOR;
+    document.getElementById('apply-border-style').checked = false;
+    document.getElementById('border-style-value').value = DEFAULT_BORDER_STYLE;
+    ['top', 'right', 'bottom', 'left'].forEach(side => {
+        document.getElementById(`border-${side}`).checked = false;
+    });
+
+    const tableNumInput = document.getElementById('table-num');
+    const currentTableNum = parseInt(tableNumInput.value, 10) || 1;
+    tableNumInput.value = String(currentTableNum + 1);
+
+    hideError('error-upload');
+    hideError('error-process');
+    hideStatus();
+    updateStep(1);
+    updateStyleControls();
+}
+
+function copyToClipboard(btn) {
+    const text = state.processingResult.jats_xml;
+    navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => {
+            btn.textContent = original;
+        }, 2000);
+    });
+}
+
+function updateStyleControls() {
+    const backgroundEnabled = document.getElementById('apply-bg-style').checked;
+    document.getElementById('style-target').disabled = !backgroundEnabled;
+    document.getElementById('bg-color').disabled = !backgroundEnabled;
+    document.getElementById('bg-color-picker').disabled = !backgroundEnabled;
+
+    const borderEnabled = document.getElementById('apply-border-style').checked;
+    document.getElementById('border-style-value').disabled = !borderEnabled;
+    ['top', 'right', 'bottom', 'left'].forEach(side => {
+        document.getElementById(`border-${side}`).disabled = !borderEnabled;
+    });
+}
+
+// Method selection handler
+document.getElementById('method').addEventListener('change', (e) => {
+    const groqField = document.getElementById('groq-key-field');
+    groqField.style.display = e.target.value === 'groq' ? 'block' : 'none';
+});
+
+document.getElementById('apply-bg-style').addEventListener('change', updateStyleControls);
+document.getElementById('apply-border-style').addEventListener('change', updateStyleControls);
+document.getElementById('bg-color-picker').addEventListener('input', (e) => {
+    document.getElementById('bg-color').value = e.target.value.toLowerCase();
+});
+document.getElementById('bg-color').addEventListener('input', (e) => {
+    const normalized = normalizeHexColor(e.target.value);
+    if (normalized) {
+        document.getElementById('bg-color-picker').value = normalized;
+    }
+});
+
+document.getElementById('prefix').value = DEFAULT_PREFIX;
+document.getElementById('bg-color-picker').value = DEFAULT_BG_COLOR;
+document.getElementById('border-style-value').value = DEFAULT_BORDER_STYLE;
+
+// Initialize
+updateStep(1);
+updateStyleControls();
+</script>
+
+</body>
+</html>
